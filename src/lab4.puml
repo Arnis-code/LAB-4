@@ -1,0 +1,91 @@
+@startuml lab4_diagram
+
+title Лабораторна робота №4 — Викладачі й студенти університету
+
+' ── Університет
+class University {
+    - name: String
+    + addDepartment(d: Department): void
+    + printInfo(): void
+}
+
+' ── Static Nested клас
+class "University::Address" <<static nested>> {
+    + city: String
+    + street: String
+    + printAddress(): void
+}
+
+' ── Inner клас
+class "University::Rector" <<inner>> {
+    - fullName: String
+    + printInfo(): void
+}
+
+' ── Кафедра
+class Department {
+    - name: String
+    + addTeacher(t: Teacher): void
+    + addStudent(s: Student): void
+    + printInfo(): void
+}
+
+' ── Базовий клас
+class Person {
+    # fullName: String
+    # age: int
+}
+
+' ── Викладач
+class Teacher {
+    - subject: String
+    + grade(s: Student, mark: int): void
+    + printInfo(): void
+}
+
+' ── Inner клас викладача
+class "Teacher::Schedule" <<inner>> {
+    - day1: String
+    - day2: String
+    + print(): void
+}
+
+' ── Студент
+class Student {
+    - group: String
+    - gpa: double
+    + printInfo(): void
+}
+
+' ── Локальний клас (показуємо як примітку)
+note bottom of Student
+  Локальний клас GradeStatus
+  всередині методу printInfo()
+  визначає статус студента
+  за середнім балом
+end note
+
+' ── Зв'язки
+
+' Композиція (University містить Department — ромб заповнений)
+University *-- Department : композиція
+
+' Вкладені класи належать University
+University +-- "University::Address"
+University +-- "University::Rector"
+
+' Агрегація (Department має Teachers та Students — ромб порожній)
+Department o-- Teacher : агрегація
+Department o-- Student : агрегація
+
+' Наслідування
+Person <|-- Teacher
+Person <|-- Student
+
+' Inner клас Schedule належить Teacher
+Teacher +-- "Teacher::Schedule"
+
+' Асоціація (Teacher виставляє оцінки Student)
+Teacher ..> Student : асоціація\n(grade)
+
+@enduml
